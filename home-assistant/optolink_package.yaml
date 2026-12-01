@@ -1,0 +1,144 @@
+template:
+- sensor:
+  - name: Chaudiere fioul jour
+    unique_id: chaudiere_fioul_jour
+    default_entity_id: sensor.chaudiere_fioul_jour
+    unit_of_measurement: L
+    device_class: volume
+    state_class: total_increasing
+    availability: '{{ is_number(states(''sensor.chaudiere_heures_jour'')) }}
+
+      '
+    state: '{{ (states(''sensor.chaudiere_heures_jour'') | float(0) * 2.9) | round(2)
+      }}
+
+      '
+  - name: Chaudiere fioul hier
+    unique_id: chaudiere_fioul_hier
+    default_entity_id: sensor.chaudiere_fioul_hier
+    unit_of_measurement: L
+    device_class: volume
+    availability: '{{ is_number(state_attr(''sensor.chaudiere_heures_jour'', ''last_period''))
+      }}
+
+      '
+    state: '{{ (state_attr(''sensor.chaudiere_heures_jour'', ''last_period'') | float(0)
+      * 2.9) | round(2) }}
+
+      '
+  - name: Chaudiere fioul mois
+    unique_id: chaudiere_fioul_mois
+    default_entity_id: sensor.chaudiere_fioul_mois
+    unit_of_measurement: L
+    device_class: volume
+    state_class: total_increasing
+    availability: '{{ is_number(states(''sensor.chaudiere_heures_mois'')) }}
+
+      '
+    state: '{{ (states(''sensor.chaudiere_heures_mois'') | float(0) * 2.9) | round(2)
+      }}
+
+      '
+  - name: Chaudiere fioul annee
+    unique_id: chaudiere_fioul_annee
+    default_entity_id: sensor.chaudiere_fioul_annee
+    unit_of_measurement: L
+    device_class: volume
+    state_class: total_increasing
+    availability: '{{ is_number(states(''sensor.chaudiere_heures_annee'')) }}
+
+      '
+    state: '{{ (states(''sensor.chaudiere_heures_annee'') | float(0) * 2.9) | round(2)
+      }}
+
+      '
+  - name: Chaudiere fioul interne hier
+    unique_id: chaudiere_fioul_interne_hier
+    default_entity_id: sensor.chaudiere_fioul_interne_hier
+    unit_of_measurement: L
+    device_class: volume
+    availability: '{{ is_number(state_attr(''sensor.chaudiere_fioul_interne_jour'',
+      ''last_period'')) }}
+
+      '
+    state: '{{ state_attr(''sensor.chaudiere_fioul_interne_jour'', ''last_period'')
+      | float(0) | round(2) }}
+
+      '
+  - name: Chaudiere fioul cuve hier
+    unique_id: chaudiere_fioul_cuve_hier
+    default_entity_id: sensor.chaudiere_fioul_cuve_hier
+    unit_of_measurement: L
+    device_class: volume
+    availability: '{{ is_number(state_attr(''sensor.fioul_consomme_dernier_jour'',
+      ''last_period'')) }}
+
+      '
+    state: '{{ state_attr(''sensor.fioul_consomme_dernier_jour'', ''last_period'')
+      | float(0) | round(2) }}
+
+      '
+  - name: Chaudiere duree moyenne cycle
+    unique_id: chaudiere_duree_moyenne_cycle
+    default_entity_id: sensor.chaudiere_duree_moyenne_cycle
+    unit_of_measurement: min
+    state_class: measurement
+    availability: "{{ is_number(states('sensor.chaudiere_heures_jour'))\n   and states('sensor.chaudiere_demarrages_jour')\
+      \ | float(0) > 0 }}\n"
+    state: '{% set h = states(''sensor.chaudiere_heures_jour'') | float(0) %} {% set
+      n = states(''sensor.chaudiere_demarrages_jour'') | float(0) %} {{ (h * 60 /
+      n) | round(2) if n > 0 else 0 }}
+
+      '
+utility_meter:
+  fioul_consomme_dernier_jour:
+    source: sensor.fioul_consomme_cumule
+    name: Fioul consommé dernier jour
+    unique_id: fioul_consomme_dernier_jour
+    cycle: daily
+    periodically_resetting: false
+  chaudiere_fioul_interne_jour:
+    source: sensor.vitotronic_kw2_compteur_fioul_interne_a_verifier
+    unique_id: chaudiere_fioul_interne_jour
+    cycle: daily
+    periodically_resetting: false
+  chaudiere_fioul_interne_mois:
+    source: sensor.vitotronic_kw2_compteur_fioul_interne_a_verifier
+    unique_id: chaudiere_fioul_interne_mois
+    cycle: monthly
+    periodically_resetting: false
+  chaudiere_fioul_interne_annee:
+    source: sensor.vitotronic_kw2_compteur_fioul_interne_a_verifier
+    unique_id: chaudiere_fioul_interne_annee
+    cycle: yearly
+    periodically_resetting: false
+  chaudiere_fioul_cuve_mois:
+    source: sensor.fioul_consomme_cumule
+    unique_id: chaudiere_fioul_cuve_mois
+    cycle: monthly
+    periodically_resetting: false
+  chaudiere_fioul_cuve_annee:
+    source: sensor.fioul_consomme_cumule
+    unique_id: chaudiere_fioul_cuve_annee
+    cycle: yearly
+    periodically_resetting: false
+  chaudiere_demarrages_jour:
+    source: sensor.vitotronic_kw2_demarrages_bruleur
+    unique_id: chaudiere_demarrages_jour
+    cycle: daily
+    periodically_resetting: false
+  chaudiere_heures_jour:
+    source: sensor.vitotronic_kw2_heures_bruleur_stade_1
+    unique_id: chaudiere_heures_jour
+    cycle: daily
+    periodically_resetting: false
+  chaudiere_heures_mois:
+    source: sensor.vitotronic_kw2_heures_bruleur_stade_1
+    unique_id: chaudiere_heures_mois
+    cycle: monthly
+    periodically_resetting: false
+  chaudiere_heures_annee:
+    source: sensor.vitotronic_kw2_heures_bruleur_stade_1
+    unique_id: chaudiere_heures_annee
+    cycle: yearly
+    periodically_resetting: false

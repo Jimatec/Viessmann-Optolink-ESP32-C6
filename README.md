@@ -1,0 +1,34 @@
+# Viessmann Optolink – ESP32-C6 / Home Assistant
+
+Local, read-only monitoring of a Vitoladens 300-T oil boiler with Vitotronic 200 KW2 (device ID `2098`). No Viessmann cloud required.
+
+## Hardware
+
+ESP32-C6 Super Mini, SFH487-2 IR LED, SFH309FA phototransistor, 220 Ω LED series resistor and 4.7 kΩ pull-up (5 kΩ tested). Supply: 3.3 V only. TX GPIO7 sinks LED current; RX GPIO6 connects to the collector, emitter to GND. See `hardware/` and the French technical document in `docs/`.
+
+## Installation
+
+1. Open `firmware/Optolink_V9_7/Optolink_V9_7.ino` in Arduino IDE with ESP32-C6 board support and PubSubClient installed.
+2. Replace all `YOUR_...` placeholders and the OTA password. Keep credentials local; never commit them. Select your ESP32-C6 board and upload over USB.
+3. Connect the optical head. UART: 4800 baud, 8E2, KW protocol. The firmware checks device ID 2098. Open its local IP in a browser to inspect readings.
+4. Configure MQTT in Home Assistant and enable discovery. Check the discovered entity IDs before installing the dashboard.
+5. Merge `home-assistant/optolink_package.yaml` into your HA packages (do not overwrite existing configuration). Add `dashboard_view.yaml` as a view in the raw dashboard editor. Check configuration and restart HA as needed.
+
+The optional tank comparison requires an existing cumulative tank sensor `sensor.fioul_consomme_cumule`; remove tank-related meters/cards if absent. Fuel estimates use a provisional 2.9 L/h, not a calibrated measurement. Daily/monthly/yearly counters start collecting at installation. The dashboard is in French.
+
+## Status and limitations
+
+V9.7 firmware, V9.8 dashboard, V5 housing. Temperature, burner runtime, schedules and coding reads were tested on one KW2 installation. Some addresses remain experimental (room temperature, regulation block, internal fuel counter). The CSV describes implemented decoding, not an official manufacturer specification. No boiler register writes are implemented. Permanent day/night control is planned, not available. The 4.7 kΩ replacement and sanitized build have not been independently retested. OTA uses HTTP basic authentication; use only on a trusted local network, never expose directly to the internet.
+
+## Français
+
+Interface Optolink locale en lecture seule pour Vitotronic 200 KW2. Le montage, le boîtier imprimable, le firmware Arduino et les fichiers Home Assistant sont fournis. Remplacer les paramètres Wi-Fi, MQTT et OTA avant compilation. Ne jamais publier les identifiants. Le package HA est à intégrer sans écraser la configuration existante. Les entités de jauge fioul sont facultatives et nécessitent une adaptation locale. Les réglages techniques restent sur la Vitotronic ; la commande Jour/Nuit permanente reste à développer. Voir `docs/Optolink_FR.docx` et `docs/Parameter_Addresses.csv`.
+
+## References / Références
+
+- https://github.com/openv/openv/wiki/Protokoll-KW
+- https://github.com/philippoo66/optolink-splitter/wiki/310-Parameter-Addresses
+
+## Publication / Licence
+
+Before making this repository public, confirm the origin and redistribution licence of the base housing mesh and any reused code. No blanket licence is asserted here. Add a licence only after checking rights. GitHub Sponsors can be configured separately by the repository owner.

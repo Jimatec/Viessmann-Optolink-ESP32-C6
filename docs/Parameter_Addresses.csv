@@ -1,0 +1,59 @@
+﻿Address hex,Parameter (FR),Bytes,Format / unit
+00F8,Identification,2,Octets hex. : 20 98
+551E,Bruleur (code brut),1,"U8, code hex."
+3906,Circulateur M2 (code brut),1,"U8, code hex."
+5525,Exterieure filtree,2,I16 LE / 10 (°C)
+0800,Exterieure instantanee,2,I16 LE / 10 (°C)
+0802,Chaudiere,2,I16 LE / 10 (°C)
+5502,Consigne chaudiere,2,I16 LE / 10 (°C)
+080C,Depart chauffage (adresse historique),2,I16 LE / 10 (°C)
+3900,Depart M2,2,I16 LE / 10 (°C)
+088A,Demarrages bruleur,4,U32 LE (nombre)
+08A7,Heures bruleur stade 1,4,U32 LE / 3600 (h)
+3301,Mode M2 (code brut),1,"U8, code hex."
+3304,Parallele M2,1,I8 (K)
+3305,Pente M2,1,U8 / 10
+3306,Ambiance normale M2,1,U8 (°C)
+3307,Ambiance reduite M2,1,U8 (°C)
+0847,Defaut general (code brut),1,"U8, code hex."
+0883,Defaut bruleur (code brut),1,"U8, code hex."
+0898,Salon (expérimental),2,I16 LE / 10 (°C)
+3000,Horaires M2 Lundi,8,4 couples début/fin
+3008,Horaires M2 Mardi,8,4 couples début/fin
+3010,Horaires M2 Mercredi,8,4 couples début/fin
+3018,Horaires M2 Jeudi,8,4 couples début/fin
+3020,Horaires M2 Vendredi,8,4 couples début/fin
+3028,Horaires M2 Samedi,8,4 couples début/fin
+3030,Horaires M2 Dimanche,8,4 couples début/fin
+00F8,Identification et version (brut),4,Octets bruts
+088E,Horloge interne,8,8 octets BCD
+37A0,Codage A0 - Vitotrol,1,"U8, code brut"
+37B0,Codage B0 - Influence ambiante,1,"U8, code brut"
+37B2,Codage B2 - Facteur influence,1,"U8, code brut"
+37B5,Codage B5 - Economie circulateur,1,"U8, code brut"
+37B6,Codage B6 - Correction rapide,1,"U8, code brut"
+37B7,Codage B7 - Anticipation demarrage,1,"U8, code brut"
+37B8,Codage B8 - Gradient rechauffement,1,"U8, code brut"
+37B9,Codage B9 - Apprentissage demarrage,1,"U8, code brut"
+37C0,Codage C0 - Anticipation arret,1,"U8, code brut"
+37C1,Codage C1 - Temps abaissement,1,"U8, code brut"
+37C2,Codage C2 - Apprentissage arret,1,"U8, code brut"
+37C5,Codage C5 - Depart minimum,1,U8 (°C)
+37C6,Codage C6 - Depart maximum,1,U8 (°C)
+37E2,Codage E2 - Correction Vitotrol,1,"U8, code brut"
+37F8,Codage F8 - Seuil debut releve,1,"I8, seuil (°C)"
+37F9,Codage F9 - Seuil fin releve,1,"I8, seuil (°C)"
+37FA,Codage FA - Majoration rechauffage,1,U8 (%)
+37FB,Codage FB - Duree majoration,1,"U8, code brut"
+5726,Debit fioul parametre (a verifier),2,U16 LE / 10 (L/h)
+7574,Compteur fioul interne (a verifier),4,U32 LE / 1000 (L)
+3500,Bloc regulation M2 (experimental),22,Octets bruts
+089D,Etat sonde ambiance M2,1,"U8, code hex."
+3904,Etat sonde 2 M2,1,"U8, code hex."
+3905,Etat sonde 17 M2,1,"U8, code hex."
+3521,Type regulation M2,1,"U8, code hex."
+3302,Mode economie M2,1,"U8, code hex."
+3303,Mode reception M2,1,"U8, code hex."
+0842,Sortie bruleur,1,"U8, code hex."
+084C,Sortie 52 fermeture (a verifier),1,"U8, code hex."
+084D,Sortie 52 ouverture (a verifier),1,"U8, code hex."

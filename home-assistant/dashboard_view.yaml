@@ -1,0 +1,566 @@
+title: Chauffage
+path: chaudiere
+icon: mdi:fire
+type: sections
+badges: []
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: Fonctionnement chaudière
+    heading_style: title
+    icon: mdi:fire
+  - type: tile
+    entity: sensor.vitotronic_kw2_chaudiere
+    name: Température chaudière
+    icon: mdi:thermometer
+    color: orange
+  - type: tile
+    entity: sensor.vitotronic_kw2_consigne_chaudiere
+    name: Consigne chaudière
+    icon: mdi:thermometer-check
+  - type: tile
+    entity: sensor.vitotronic_kw2_depart_m2_a_verifier
+    name: Départ radiateurs M2
+    icon: mdi:radiator
+    color: orange
+  - type: tile
+    entity: sensor.vitotronic_kw2_consigne_depart_m2_candidate
+    name: Consigne départ M2 (candidate)
+    icon: mdi:thermometer
+  - type: tile
+    entity: sensor.vitotronic_kw2_exterieure_instantanee
+    name: Température extérieure
+    icon: mdi:thermometer
+    color: blue
+  - type: tile
+    entity: sensor.vitotronic_kw2_exterieure_filtree
+    name: Extérieure filtrée
+    icon: mdi:thermometer-lines
+    color: blue
+  - type: markdown
+    content: |
+      {% set b = states('sensor.vitotronic_kw2_bruleur_code_brut') %}
+      {% set p = states('sensor.vitotronic_kw2_circulateur_m2_code_brut') %}
+      {% set d = states('sensor.vitotronic_kw2_defaut_general_code_brut') %}
+      {% set db = states('sensor.vitotronic_kw2_defaut_bruleur_code_brut') %}
+
+      ### État de fonctionnement
+
+      **Brûleur :** {{ '🟢 Marche' if b == '0x01' else '⚪ Arrêt' if b == '0x00' else '❔ ' ~ b }}
+
+      **Circulateur M2 :** {{ '🟢 Marche' if p == '0x01' else '⚪ Arrêt' if p == '0x00' else '❔ ' ~ p }}
+
+      **Défaut général :** {{ '🟢 Normal' if d == '0x00' else '⚠️ ' ~ d }}
+
+      **Défaut brûleur :** {{ '🟢 Normal' if db == '0x00' else '⚠️ ' ~ db }}
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Activité brûleur et circulateur
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_bruleur_code_brut
+      name: Brûleur
+    - entity: sensor.vitotronic_kw2_circulateur_m2_code_brut
+      name: Circulateur M2
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Confort thermique
+    heading_style: title
+    icon: mdi:home-thermometer
+  - type: tile
+    entity: sensor.vitotronic_kw2_salon_experimental
+    name: Température salon
+    icon: mdi:sofa
+    color: orange
+  - type: tile
+    entity: sensor.vitotronic_kw2_consigne_ambiance_effective
+    name: Consigne effective
+    icon: mdi:weather-sunny
+    color: green
+  - type: markdown
+    content: |-
+      {% set t = states('sensor.vitotronic_kw2_salon_experimental') %}
+      {% set c = states('sensor.vitotronic_kw2_consigne_ambiance_effective') %}
+      ### Confort du salon
+      **Régime déduit :** {{ states('sensor.vitotronic_kw2_regime_effectif_deduit') }}
+
+      **Anticipation estimée :** {{ states('sensor.vitotronic_kw2_anticipation_estimee') }}
+
+      {% if is_number(t) and is_number(c) %}
+      **Salon :** {{ t }} °C — **Consigne effective :** {{ c }} °C
+
+      **Écart :** {{ '%+.1f' | format(t | float - c | float) }} °C
+      {% else %}
+      Données indisponibles.
+      {% endif %}
+
+      *Consigne effective et régime déduits du bloc 3500, à confirmer.*
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Régulation M2
+    heading_style: title
+    icon: mdi:tune
+  - type: entities
+    title: Consignes et courbe de chauffe
+    show_header_toggle: false
+    entities:
+    - entity: sensor.vitotronic_kw2_ambiance_normale_m2
+      name: Consigne confort
+      icon: mdi:weather-sunny
+    - entity: sensor.vitotronic_kw2_ambiance_reduite_m2
+      name: Consigne réduite
+      icon: mdi:weather-night
+    - entity: sensor.vitotronic_kw2_pente_m2_a_verifier
+      name: Pente de chauffe
+      icon: mdi:chart-line
+    - entity: sensor.vitotronic_kw2_parallele_m2_a_verifier
+      name: Parallèle de chauffe
+      icon: mdi:arrow-up-down
+    - entity: sensor.vitotronic_kw2_mode_m2_code_brut
+      name: Mode chauffage M2
+      icon: mdi:cog
+    grid_options:
+      columns: full
+  - type: markdown
+    content: |-
+      ### Configuration Vitotronic
+
+      | Codage | Valeur |
+      | :--- | ---: |
+      | A0 – Vitotrol | {{ states('sensor.vitotronic_kw2_codage_a0_vitotrol') }} |
+      | B0 – Influence ambiante | {{ states('sensor.vitotronic_kw2_codage_b0_influence_ambiante') }} |
+      | B2 – Facteur influence | {{ states('sensor.vitotronic_kw2_codage_b2_facteur_influence') }} |
+      | B5 – Économie circulateur | {{ states('sensor.vitotronic_kw2_codage_b5_economie_circulateur') }} |
+      | B6 – Correction rapide | {{ states('sensor.vitotronic_kw2_codage_b6_correction_rapide') }} |
+      | B7 – Anticipation démarrage | {{ states('sensor.vitotronic_kw2_codage_b7_anticipation_demarrage') }} |
+      | B8 – Gradient | {{ states('sensor.vitotronic_kw2_codage_b8_gradient_rechauffement') }} |
+      | B9 – Apprentissage | {{ states('sensor.vitotronic_kw2_codage_b9_apprentissage_demarrage') }} |
+      | C0 – Anticipation arrêt | {{ states('sensor.vitotronic_kw2_codage_c0_anticipation_arret') }} |
+      | C1 – Abaissement | {{ states('sensor.vitotronic_kw2_codage_c1_temps_abaissement') }} |
+      | C2 – Apprentissage arrêt | {{ states('sensor.vitotronic_kw2_codage_c2_apprentissage_arret') }} |
+      | C5 – Départ minimum | {{ states('sensor.vitotronic_kw2_codage_c5_depart_minimum') }} |
+      | C6 – Départ maximum | {{ states('sensor.vitotronic_kw2_codage_c6_depart_maximum') }} |
+      | E2 – Correction Vitotrol | {{ states('sensor.vitotronic_kw2_codage_e2_correction_vitotrol') }} |
+      | F8 – Début relève | {{ states('sensor.vitotronic_kw2_codage_f8_seuil_debut_releve') }} |
+      | F9 – Fin relève | {{ states('sensor.vitotronic_kw2_codage_f9_seuil_fin_releve') }} |
+      | FA – Majoration | {{ states('sensor.vitotronic_kw2_codage_fa_majoration_rechauffage') }} |
+      | FB – Durée majoration | {{ states('sensor.vitotronic_kw2_codage_fb_duree_majoration') }} |
+
+      *Valeurs brutes lues par Optolink.*
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Diagnostic Optolink
+    heading_style: title
+    icon: mdi:connection
+  - type: tile
+    entity: sensor.vitotronic_kw2_optolink_lectures_ok
+    name: Lectures valides
+    icon: mdi:check-circle
+    color: green
+  - type: tile
+    entity: sensor.vitotronic_kw2_optolink_erreurs
+    name: Erreurs
+    icon: mdi:alert-circle
+    color: red
+  - type: tile
+    entity: sensor.vitotronic_kw2_optolink_indisponibles
+    name: Indisponibles
+    icon: mdi:help-circle
+    color: amber
+  - type: tile
+    entity: sensor.vitotronic_kw2_optolink_synchros
+    name: Synchronisations
+    icon: mdi:sync
+    color: blue
+  - type: tile
+    entity: sensor.vitotronic_kw2_optolink_mesures_rejetees
+    name: Mesures rejetées
+    icon: mdi:filter-remove
+  - type: tile
+    entity: sensor.vitotronic_kw2_decalage_horloge
+    name: Décalage horloge
+    icon: mdi:clock-outline
+  - type: tile
+    entity: sensor.vitotronic_kw2_etat_horloge
+    name: État horloge
+    icon: mdi:clock-check
+  - type: markdown
+    content: |
+      {% set a = states('sensor.vitotronic_kw2_optolink_lectures_ok') %}
+      {% set b = states('sensor.vitotronic_kw2_optolink_erreurs') %}
+      {% set c = states('sensor.vitotronic_kw2_optolink_indisponibles') %}
+
+      ### Qualité de communication
+
+      {% if is_number(a) and is_number(b) and is_number(c) %}
+        {% set ok = a | int %}
+        {% set err = b | int %}
+        {% set ind = c | int %}
+        {% set total = ok + err + ind %}
+
+        {% if total > 0 %}
+      **Lectures valides :** {{ (100 * ok / total) | round(1) }} %
+
+      **Valeurs indisponibles :** {{ (100 * ind / total) | round(1) }} %
+
+      **Erreurs de transmission :** {{ (100 * err / total) | round(2) }} %
+
+          {% if err == 0 %}
+      🟢 Aucune erreur de transmission
+          {% else %}
+      ⚠️ {{ err }} erreur(s) enregistrée(s)
+          {% endif %}
+        {% else %}
+      En attente des premières lectures.
+        {% endif %}
+      {% else %}
+      ⚪ Diagnostic indisponible
+      {% endif %}
+
+      *Les valeurs indisponibles ne constituent pas nécessairement des erreurs de transmission. Compteurs depuis le démarrage de l'ESP32.*
+    grid_options:
+      columns: full
+- type: grid
+  cards:
+  - type: heading
+    heading: Historique des températures
+    heading_style: title
+    icon: mdi:chart-line
+  - type: history-graph
+    title: Confort salon - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_salon_experimental
+      name: Température salon
+    - entity: sensor.vitotronic_kw2_ambiance_normale_m2
+      name: Consigne confort
+    - entity: sensor.vitotronic_kw2_ambiance_reduite_m2
+      name: Consigne réduite
+    - entity: sensor.vitotronic_kw2_consigne_ambiance_effective
+      name: Consigne effective
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Chauffage - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_chaudiere
+      name: Chaudière
+    - entity: sensor.vitotronic_kw2_consigne_chaudiere
+      name: Consigne chaudière
+    - entity: sensor.vitotronic_kw2_depart_m2_a_verifier
+      name: Départ M2
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Départ M2 et consigne - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_depart_m2_a_verifier
+      name: Départ mesuré
+    - entity: sensor.vitotronic_kw2_consigne_depart_m2_candidate
+      name: Consigne candidate
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Régime et anticipation - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_regime_effectif_deduit
+      name: Régime déduit
+    - entity: sensor.vitotronic_kw2_anticipation_estimee
+      name: Anticipation estimée
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Régulation M2 et ambiance - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_depart_m2_a_verifier
+      name: Départ radiateurs
+    - entity: sensor.vitotronic_kw2_salon_experimental
+      name: Salon
+    - entity: sensor.vitotronic_kw2_exterieure_filtree
+      name: Extérieure filtrée
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Température extérieure - 24 heures
+    hours_to_show: 24
+    entities:
+    - entity: sensor.vitotronic_kw2_exterieure_instantanee
+      name: Extérieure instantanée
+    - entity: sensor.vitotronic_kw2_exterieure_filtree
+      name: Extérieure filtrée
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Chauffage - 7 jours
+    hours_to_show: 168
+    entities:
+    - entity: sensor.vitotronic_kw2_chaudiere
+      name: Chaudière
+    - entity: sensor.vitotronic_kw2_depart_m2_a_verifier
+      name: Départ M2
+    - entity: sensor.vitotronic_kw2_exterieure_filtree
+      name: Extérieure
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Confort salon - 7 jours
+    hours_to_show: 168
+    entities:
+    - entity: sensor.vitotronic_kw2_salon_experimental
+      name: Salon
+    - entity: sensor.vitotronic_kw2_ambiance_normale_m2
+      name: Confort
+    - entity: sensor.vitotronic_kw2_ambiance_reduite_m2
+      name: Réduit
+    - entity: sensor.vitotronic_kw2_consigne_ambiance_effective
+      name: Consigne effective
+    grid_options:
+      columns: full
+  - type: markdown
+    title: Programmation hebdomadaire M2
+    content: |
+      {% set jours = ['lundi', 'mardi', 'mercredi', 'jeudi',
+                      'vendredi', 'samedi', 'dimanche'] %}
+      {% set ns = namespace(total=0, complet=true) %}
+
+      🟠 Confort : {{ states('sensor.vitotronic_kw2_ambiance_normale_m2') }} °C — 🔵 Réduit : {{ states('sensor.vitotronic_kw2_ambiance_reduite_m2') }} °C
+
+      {% for jour in jours %}
+      {% set ent = 'sensor.vitotronic_kw2_horaires_m2_' ~ jour %}
+      {% set valeur = states(ent) %}
+      {% set p = namespace(plages=[]) %}
+      {% if has_value(ent) %}
+      {% for plage in valeur.split(';') %}
+      {% set plage = plage | trim %}
+      {% if plage | length == 11 and plage[5] == '-' %}
+      {% set debut = plage[:2] | int * 60 + plage[3:5] | int %}
+      {% set fin = plage[6:8] | int * 60 + plage[9:11] | int %}
+      {% set p.plages = p.plages + [(debut, fin)] %}
+      {% set ns.total = ns.total + fin - debut %}
+      {% endif %}
+      {% endfor %}
+
+      **{{ '▶ ' if loop.index0 == now().weekday() else '' }}{{ jour | capitalize }}** — {{ valeur.replace(' ; -----', '').replace('-----', '') }}
+
+      <tt><font size="1">
+      {%- for i in range(48) -%}
+        {%- set c = namespace(actif=false) -%}
+        {%- for debut, fin in p.plages -%}
+          {%- if debut < (i+1)*30 and fin > i*30 -%}
+            {%- set c.actif = true -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <font color="{{ '#ed9121' if c.actif else '#368ac7' }}">█</font>
+      {%- endfor -%}
+      </font></tt>
+      {% else %}
+      {% set ns.complet = false %}
+      **{{ jour | capitalize }} :** Indisponible
+      {% endif %}
+      {% endfor %}
+
+      ---
+
+      **Confort hebdomadaire :**
+      {% if ns.complet %}
+      {{ ns.total // 60 }} h {{ '%02d' | format(ns.total % 60) }} min
+      {% else %}
+      Données incomplètes
+      {% endif %}
+
+      *Horaires lus dans la Vitotronic.*
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Gradient b8 - 7 jours
+    hours_to_show: 168
+    entities:
+    - entity: sensor.vitotronic_kw2_codage_b8_gradient_rechauffement
+      name: Gradient b8
+    grid_options:
+      columns: full
+- type: grid
+  cards:
+  - type: heading
+    heading: Bilan journalier chaudière
+    heading_style: title
+    icon: mdi:counter
+  - type: tile
+    entity: sensor.chaudiere_fioul_jour
+    name: Fioul aujourd'hui
+    icon: mdi:oil
+    color: orange
+  - type: tile
+    entity: sensor.chaudiere_fioul_hier
+    name: Fioul hier
+    icon: mdi:oil
+    color: blue
+  - type: tile
+    entity: sensor.chaudiere_demarrages_jour
+    name: Démarrages aujourd'hui
+    icon: mdi:counter
+  - type: tile
+    entity: sensor.chaudiere_heures_jour
+    name: Marche aujourd'hui
+    icon: mdi:timer-outline
+  - type: tile
+    entity: sensor.chaudiere_duree_moyenne_cycle
+    name: Durée moyenne cycle
+    icon: mdi:timer-sand
+  - type: markdown
+    content: |
+      {% set h = states('sensor.chaudiere_heures_jour') %}
+      {% set elapsed = now().hour + now().minute / 60 + now().second / 3600 %}
+
+      **Taux de fonctionnement aujourd'hui :**
+
+      {% if is_number(h) and elapsed > 0 %}
+        {{ (h | float * 100 / elapsed) | round(1) }} %
+      {% else %}
+        Indisponible
+      {% endif %}
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Consommation de fioul
+    heading_style: title
+    icon: mdi:oil
+  - type: tile
+    entity: sensor.chaudiere_fioul_mois
+    name: Fioul ce mois
+    icon: mdi:calendar-month
+    color: orange
+  - type: tile
+    entity: sensor.chaudiere_fioul_annee
+    name: Fioul cette année
+    icon: mdi:calendar
+    color: orange
+  - type: statistics-graph
+    title: Consommation de fioul par jour
+    chart_type: bar
+    period: day
+    days_to_show: 14
+    stat_types:
+    - change
+    entities:
+    - entity: sensor.chaudiere_fioul_jour
+      name: Fioul
+    grid_options:
+      columns: full
+  - type: statistics-graph
+    title: Démarrages brûleur par jour
+    chart_type: bar
+    period: day
+    days_to_show: 14
+    stat_types:
+    - change
+    entities:
+    - entity: sensor.chaudiere_demarrages_jour
+      name: Démarrages
+    grid_options:
+      columns: full
+  - type: statistics-graph
+    title: Heures de fonctionnement par jour
+    chart_type: bar
+    period: day
+    days_to_show: 14
+    stat_types:
+    - change
+    entities:
+    - entity: sensor.chaudiere_heures_jour
+      name: Durée de marche
+    grid_options:
+      columns: full
+  - type: history-graph
+    title: Durée moyenne des cycles
+    hours_to_show: 168
+    entities:
+    - entity: sensor.chaudiere_duree_moyenne_cycle
+      name: Durée moyenne
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Compteurs cumulés chaudière
+    heading_style: title
+    icon: mdi:counter
+  - type: entities
+    show_header_toggle: false
+    entities:
+    - entity: sensor.vitotronic_kw2_demarrages_bruleur
+      name: Nombre total de démarrages
+    - entity: sensor.vitotronic_kw2_heures_bruleur_stade_1
+      name: Nombre total d'heures
+    - entity: sensor.chaudiere_heures_mois
+      name: Heures ce mois
+    - entity: sensor.chaudiere_heures_annee
+      name: Heures cette année
+    grid_options:
+      columns: full
+  - type: markdown
+    content: |
+      *Consommation estimée à partir du temps de
+      fonctionnement du brûleur et d'un débit
+      provisoire de 2,9 L/h.*
+    grid_options:
+      columns: full
+  - type: heading
+    heading: Comparaison fioul
+    heading_style: title
+    icon: mdi:oil
+  - type: markdown
+    title: Comparaison des trois méthodes
+    content: |-
+      {% macro lit(e) -%}
+      {%- set v = states(e) -%}
+      {{ ('%.2f' | format(v | float)) ~ ' L' if is_number(v) else 'En attente' }}
+      {%- endmacro %}
+      | Période | Horaire | Vitotronic | Cuve |
+      | :--- | ---: | ---: | ---: |
+      | Aujourd’hui | {{ lit('sensor.chaudiere_fioul_jour') }} | {{ lit('sensor.chaudiere_fioul_interne_jour') }} | {{ lit('sensor.fioul_consomme_dernier_jour') }} |
+      | Hier | {{ lit('sensor.chaudiere_fioul_hier') }} | {{ lit('sensor.chaudiere_fioul_interne_hier') }} | {{ lit('sensor.chaudiere_fioul_cuve_hier') }} |
+      | Mois | {{ lit('sensor.chaudiere_fioul_mois') }} | {{ lit('sensor.chaudiere_fioul_interne_mois') }} | {{ lit('sensor.chaudiere_fioul_cuve_mois') }} |
+      | Année | {{ lit('sensor.chaudiere_fioul_annee') }} | {{ lit('sensor.chaudiere_fioul_interne_annee') }} | {{ lit('sensor.chaudiere_fioul_cuve_annee') }} |
+
+      *Compteurs démarrés à des dates différentes. Le premier jour est incomplet ; un zéro initial ne prouve pas une absence de consommation.*
+    grid_options:
+      columns: full
+  - type: tile
+    entity: sensor.vitotronic_kw2_compteur_fioul_interne_a_verifier
+    name: Compteur interne (à vérifier)
+    icon: mdi:counter
+  - type: tile
+    entity: sensor.vitotronic_kw2_debit_fioul_parametre_a_verifier
+    name: Débit paramétré
+    icon: mdi:oil
+  - type: statistics-graph
+    title: Fioul par jour – comparaison
+    chart_type: bar
+    period: day
+    days_to_show: 14
+    stat_types:
+    - change
+    entities:
+    - entity: sensor.vitotronic_kw2_compteur_fioul_interne_a_verifier
+      name: Viessmann (à vérifier)
+    - entity: sensor.chaudiere_fioul_jour
+      name: Calcul horaire
+    - entity: sensor.fioul_consomme_dernier_jour
+      name: Jauge de cuve
+    grid_options:
+      columns: full
+  - type: markdown
+    content: '*Le compteur interne et le calcul horaire peuvent utiliser le même débit paramétré. La jauge de cuve constitue
+      la comparaison physique indépendante. Les historiques peuvent couvrir des périodes différentes.*'
+    grid_options:
+      columns: full
+cards: []
+max_columns: 3
