@@ -27,6 +27,39 @@ ESP32-C6 Optolink interface with a 3D-printed enclosure installed on a Viessmann
 5. Merge `home-assistant/optolink_package.yaml` into your HA packages (do not overwrite existing configuration). Add `dashboard_view.yaml` as a view in the raw dashboard editor. Check configuration and restart HA as needed.
 
 The optional tank comparison requires an existing cumulative tank sensor `sensor.fioul_consomme_cumule`; remove tank-related meters/cards if absent. Fuel estimates use a provisional 2.9 L/h, not a calibrated measurement. Daily/monthly/yearly counters start collecting at installation. The dashboard is in French.
+## Embedded web interface
+
+The ESP32-C6 includes a built-in web server providing
+direct access to the Optolink interface from any
+computer, tablet or smartphone on the local network.
+
+No Home Assistant installation or cloud service is
+required to access the web interface.
+
+### Main features
+
+- Real-time boiler and heating circuit monitoring
+- Burner and circulation pump status
+- Heating curve parameters
+- Vitotronic configuration and coding values
+- Weekly heating schedules
+- Burner operating hours and start counters
+- Raw Optolink addresses and hexadecimal values
+- Communication statistics and diagnostics
+- Internal boiler clock monitoring
+- Wi-Fi signal strength
+- Password-protected OTA firmware updates
+
+The current firmware operates in read-only mode.
+Boiler settings and safety functions remain under
+the control of the original Vitotronic controller.
+
+### Web interface preview
+
+<p align="center">
+  <img src="docs/Web_interface.png" width="650"
+       alt="Optolink embedded web interface">
+</p>
 
 ## Home Assistant dashboard
 
