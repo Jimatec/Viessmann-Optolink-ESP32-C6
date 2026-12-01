@@ -78,10 +78,22 @@ V9.7 firmware, V9.8 dashboard, V5 housing. Temperature, burner runtime, schedule
 
 Interface Optolink locale en lecture seule pour Vitotronic 200 KW2. Le montage, le boîtier imprimable, le firmware Arduino et les fichiers Home Assistant sont fournis. Remplacer les paramètres Wi-Fi, MQTT et OTA avant compilation. Ne jamais publier les identifiants. Le package HA est à intégrer sans écraser la configuration existante. Les entités de jauge fioul sont facultatives et nécessitent une adaptation locale. Les réglages techniques restent sur la Vitotronic ; la commande Jour/Nuit permanente reste à développer. Voir `docs/Optolink_FR.docx` et `docs/Parameter_Addresses.csv`.
 
-## References / Références
+# References and acknowledgments
 
-- https://github.com/openv/openv/wiki/Protokoll-KW
-- https://github.com/philippoo66/optolink-splitter/wiki/310-Parameter-Addresses
+Special thanks to the following projects and
+contributors for their valuable technical work:
+
+- [OpenV community](https://github.com/openv/openv/wiki)
+  – Viessmann Optolink protocol documentation.
+
+- [OpenV KW protocol](https://github.com/openv/openv/wiki/Protokoll-KW)
+  – KW communication protocol.
+
+- [Optolink Splitter – philippoo66](https://github.com/philippoo66/optolink-splitter)
+  – Parameter addresses and technical documentation.
+
+- [Der RC-Modellbauer](https://makerworld.com/fr/models/2606263)
+  – Original 3D enclosure design.
 
 ## Publication / Licence
 
