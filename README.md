@@ -85,25 +85,29 @@ Interface Optolink locale en lecture seule pour Vitotronic 200 KW2. Le montage, 
 
 ## Publication / Licence
 
-The enclosure is derived from the following original design:
+License and credits
 
-- Author: Der RC-Modellbauer
-- Original design: ESPHome Optolink 3D-printed case for Viessmann
-- Source: https://makerworld.com/en/models/2606263
-- License: Creative Commons BY-NC-SA
+Software
 
-Modifications by Jimatec:
-- Adaptation for ESP32-C6 Super Mini
-- Optical component positioning
-- Modified enclosure dimensions
-- USB cable opening
-- PCB mounting support
+The original Arduino firmware and Home Assistant configuration are released under the MIT License.
 
-The derived enclosure is distributed under the
-original CC BY-NC-SA license.
+Copyright (c) 2026 Jimatec.
 
-Commercial use requires permission from the
-original rights holder.
+3D printed enclosure
+
+The enclosure is based on the original design by Der RC-Modellbauer:
+
+ESPHome Optolink 3D printed case for Viessmann
+
+Modified by Jimatec for the ESP32-C6 Super Mini.
+
+The original and modified 3D models are distributed under the CC BY-NC-SA 4.0 International License.
+
+The MIT License does not apply to these 3D models.
+
+Disclaimer
+
+This is an independent DIY project, not affiliated with or endorsed by Viessmann. Use at your own risk.
 
 ## Support the project
 
