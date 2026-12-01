@@ -28,6 +28,15 @@ ESP32-C6 Optolink interface with a 3D-printed enclosure installed on a Viessmann
 
 The optional tank comparison requires an existing cumulative tank sensor `sensor.fioul_consomme_cumule`; remove tank-related meters/cards if absent. Fuel estimates use a provisional 2.9 L/h, not a calibrated measurement. Daily/monthly/yearly counters start collecting at installation. The dashboard is in French.
 
+## Home Assistant dashboard
+
+Real-time boiler monitoring, heating regulation,
+weekly schedules, fuel consumption and Optolink diagnostics.
+
+| Regulation | Heating | Fuel consumption |
+|---|---|---|
+| ![Regulation](home-assistant/Dashboard_regulation.png) | ![Heating](home-assistant/Dashboard_heating.png) | ![Fuel](home-assistant/Dashboard_fuel.png) |
+
 ## Status and limitations
 
 V9.7 firmware, V9.8 dashboard, V5 housing. Temperature, burner runtime, schedules and coding reads were tested on one KW2 installation. Some addresses remain experimental (room temperature, regulation block, internal fuel counter). The CSV describes implemented decoding, not an official manufacturer specification. No boiler register writes are implemented. Permanent day/night control is planned, not available. The 4.7 kΩ replacement and sanitized build have not been independently retested. OTA uses HTTP basic authentication; use only on a trusted local network, never expose directly to the internet.
@@ -43,13 +52,30 @@ Interface Optolink locale en lecture seule pour Vitotronic 200 KW2. Le montage, 
 
 ## Publication / Licence
 
-Before making this repository public, confirm the origin and redistribution licence of the base housing mesh and any reused code. No blanket licence is asserted here. Add a licence only after checking rights. GitHub Sponsors can be configured separately by the repository owner.
+The enclosure is derived from the following original design:
 
-## Home Assistant dashboard
+- Author: Der RC-Modellbauer
+- Original design: ESPHome Optolink 3D-printed case for Viessmann
+- Source: https://makerworld.com/en/models/2606263
+- License: Creative Commons BY-NC-SA
 
-Real-time boiler monitoring, heating regulation,
-weekly schedules, fuel consumption and Optolink diagnostics.
+Modifications by Jimatec:
+- Adaptation for ESP32-C6 Super Mini
+- Optical component positioning
+- Modified enclosure dimensions
+- USB cable opening
+- PCB mounting support
 
-| Regulation | Heating | Fuel consumption |
-|---|---|---|
-| ![Regulation](home-assistant/Dashboard_regulation.png) | ![Heating](home-assistant/Dashboard_heating.png) | ![Fuel](home-assistant/Dashboard_fuel.png) |
+The derived enclosure is distributed under the
+original CC BY-NC-SA license.
+
+Commercial use requires permission from the
+original rights holder.
+
+## Support the project
+
+If you find this project useful, please consider
+giving it a star on GitHub.
+
+Feedback, suggestions and contributions are welcome.
+
