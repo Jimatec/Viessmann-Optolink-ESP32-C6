@@ -14,7 +14,10 @@ ESP32-C6 Super Mini, SFH487-2 IR LED, SFH309FA phototransistor, 220 Ω LED serie
 
 ESP32-C6 Optolink interface with a 3D-printed enclosure installed on a Viessmann Vitotronic 200 KW2 controller.
 
-![Optolink installed](hardware/Optolink_installed.jpg)
+<p align="center">
+  <img src="hardware/Optolink_installed.jpg" width="450">
+</p>
+
 ## Installation
 
 1. Open `firmware/Optolink_V9_7/Optolink_V9_7.ino` in Arduino IDE with ESP32-C6 board support and PubSubClient installed.
@@ -41,3 +44,12 @@ Interface Optolink locale en lecture seule pour Vitotronic 200 KW2. Le montage, 
 ## Publication / Licence
 
 Before making this repository public, confirm the origin and redistribution licence of the base housing mesh and any reused code. No blanket licence is asserted here. Add a licence only after checking rights. GitHub Sponsors can be configured separately by the repository owner.
+
+## Home Assistant dashboard
+
+Real-time boiler monitoring, heating regulation,
+weekly schedules, fuel consumption and Optolink diagnostics.
+
+| Regulation | Heating | Fuel consumption |
+|---|---|---|
+| ![Regulation](home-assistant/Dashboard_regulation.png) | ![Heating](home-assistant/Dashboard_heating.png) | ![Fuel](home-assistant/Dashboard_fuel.png) |
