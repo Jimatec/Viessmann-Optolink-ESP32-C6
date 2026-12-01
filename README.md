@@ -8,7 +8,7 @@ ESP32-C6 Super Mini, SFH487-2 IR LED, SFH309FA phototransistor, 220 Ω LED serie
 
 ### Electronic schematic
 
-![Optolink schematic](hardware/Optolink Schematic ESP32-C6.png)
+![Optolink schematic](hardware/Optolink%20Schematic%20ESP32-C6.png)
 
 ### Real installation
 
