@@ -19,3 +19,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Scope of this license:
+
+The MIT License applies to the original software
+and Home Assistant configuration.
+
+The original and derived 3D models are excluded
+and remain licensed under CC BY-NC-SA 4.0.
+
+See hardware/LICENSE.md for details.
