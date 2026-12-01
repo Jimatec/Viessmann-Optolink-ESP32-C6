@@ -6,6 +6,15 @@ Local, read-only monitoring of a Vitoladens 300-T oil boiler with Vitotronic 200
 
 ESP32-C6 Super Mini, SFH487-2 IR LED, SFH309FA phototransistor, 220 Ω LED series resistor and 4.7 kΩ pull-up (5 kΩ tested). Supply: 3.3 V only. TX GPIO7 sinks LED current; RX GPIO6 connects to the collector, emitter to GND. See `hardware/` and the French technical document in `docs/`.
 
+### Electronic schematic
+
+![Optolink schematic](hardware/Schematic.png)
+
+### Real installation
+
+ESP32-C6 Optolink interface with a 3D-printed enclosure installed on a Viessmann Vitotronic 200 KW2 controller.
+
+![Optolink installed](hardware/Optolink_installed.jpg)
 ## Installation
 
 1. Open `firmware/Optolink_V9_7/Optolink_V9_7.ino` in Arduino IDE with ESP32-C6 board support and PubSubClient installed.
